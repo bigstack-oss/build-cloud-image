@@ -26,6 +26,7 @@ build() (
   #   and let NetworkManager-wait-online satisfy network-online.target.
   g virt-customize -a "$img" \
     --run-command 'resize2fs /dev/sda1' \
+    --run ./config/ubuntu/set-apt-mirror.sh \
     --run-command 'apt-get update' \
     --run-command 'DEBIAN_FRONTEND=noninteractive apt-get -y dist-upgrade' \
     --run-command 'apt-get -y autoremove' \

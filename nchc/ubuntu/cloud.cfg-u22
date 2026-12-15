@@ -112,11 +112,10 @@ system_info:
    package_mirrors:
      - arches: [i386, amd64]
        failsafe:
-         primary: http://archive.ubuntu.com/ubuntu
+         primary: http://tw.archive.ubuntu.com/ubuntu
          security: http://security.ubuntu.com/ubuntu
        search:
-         primary:
-           - http://free.nchc.org.tw/ubuntu
+         primary: []
          security:
            - http://free.nchc.org.tw/ubuntu
    ssh_svcname: ssh
@@ -128,3 +127,9 @@ ntp:
   servers:
     - 140.110.16.1
     - tw.pool.ntp.org
+
+# Keep the primary archive fixed instead of selecting a cloud-region mirror.
+apt:
+  primary:
+    - arches: [amd64, i386]
+      uri: http://tw.archive.ubuntu.com/ubuntu
