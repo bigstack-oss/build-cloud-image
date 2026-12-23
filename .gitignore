@@ -1,3 +1,4 @@
 *.qcow2
 images/*.qcow2
 logs/
+*.ok

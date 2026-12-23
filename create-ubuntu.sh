@@ -51,6 +51,7 @@ build() (
     --run-command 'systemctl mask systemd-networkd-wait-online.service' \
     --run-command 'systemctl enable NetworkManager-wait-online.service'
   g virt-sysprep -a "$img"
+  touch "$img.ok" # success marker for cron-build-upload.sh
   echo "------ Done ubuntu $v ------"
 )
 

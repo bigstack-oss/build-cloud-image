@@ -54,6 +54,7 @@ build() (
     --copy-in ./config/debian/20auto-upgrades:/etc/apt/apt.conf.d \
     "${net[@]}"
   g virt-sysprep -a "$img"
+  touch "$img.ok" # success marker for cron-build-upload.sh
   echo "------ Done debian $v ------"
 )
 

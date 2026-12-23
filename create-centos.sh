@@ -22,6 +22,7 @@ build() (
     --run-command 'dnf clean all' \
     --selinux-relabel
   g virt-sysprep -a "$img"
+  touch "$img.ok" # success marker for cron-build-upload.sh
   echo "------ Done centos $v ------"
 )
 

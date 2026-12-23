@@ -20,6 +20,7 @@ build() (
     --run-command 'sed -i "s/^SELINUX=enforcing/SELINUX=permissive/" /etc/selinux/config' \
     --selinux-relabel
   g virt-sysprep -a "$img"
+  touch "$img.ok" # success marker for cron-build-upload.sh
   echo "------ Done Rocky $v ------"
 )
 

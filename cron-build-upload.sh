@@ -10,17 +10,23 @@ mkdir -p images logs
 exec >> "logs/build-$(date +%F).log" 2>&1
 echo "===== $(date) start ====="
 
-stamp=$(mktemp); trap 'rm -f "$stamp"' EXIT
+rm -f images/*.ok
 for s in create-centos.sh create-rocky.sh create-alma.sh create-oracle.sh \
          create-fedora.sh create-debian.sh create-ubuntu.sh; do
   ./"$s" || echo "WARN: $s exited $?"
 done
 
-# only images touched by this run, so a failed build never re-uploads a stale file
-mapfile -t files < <(find images -name '*.qcow2' -newer "$stamp" 2>/dev/null)
+# upload only images whose build finished (create-*.sh touch <img>.ok after sysprep);
+# a half-customized image from a failed step has no marker and is skipped
+files=()
+for m in images/*.qcow2.ok; do [ -e "$m" ] && files+=("${m%.ok}"); done
 [ "${#files[@]}" -gt 0 ] || { echo "no images built, nothing to upload"; exit 1; }
 
-scp_cmd=(scp -O -o StrictHostKeyChecking=accept-new)
+# pinned host key: provision once with  ssh-keyscan 10.32.0.200 > ~/.nas-known-hosts
+# and verify the fingerprint out of band. No trust-on-first-use.
+KNOWN_HOSTS=${NAS_KNOWN_HOSTS:-$HOME/.nas-known-hosts}
+[ -r "$KNOWN_HOSTS" ] || { echo "ERROR: $KNOWN_HOSTS missing"; exit 1; }
+scp_cmd=(scp -O -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$KNOWN_HOSTS")
 [ -r "$PASS_FILE" ] && scp_cmd=(sshpass -f "$PASS_FILE" "${scp_cmd[@]}")
 "${scp_cmd[@]}" "${files[@]}" "$NAS:$DEST/" || { echo "ERROR: scp failed"; exit 1; }
 echo "===== $(date) uploaded ${#files[@]} images ====="
