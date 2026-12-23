@@ -28,7 +28,3 @@ build() (
 build 45 Fedora-Cloud-Base-Generic-45-1.4.x86_64.qcow2
 build 44 Fedora-Cloud-Base-Generic-44-1.7.x86_64.qcow2
 build 43 Fedora-Cloud-Base-Generic-43-1.6.x86_64.qcow2
-build 42 Fedora-Cloud-Base-Generic-42-1.1.x86_64.qcow2
-build 41 Fedora-Cloud-Base-Generic-41-1.4.x86_64.qcow2
-build 40 Fedora-Cloud-Base-Generic.x86_64-40-1.14.qcow2
-build 39 Fedora-Cloud-Base-39-1.5.x86_64.qcow2
